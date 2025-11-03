@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apostrophe Adventure - Master Apostrophes!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #f5576c;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: bounce 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .intro {
+            text-align: center;
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-family: Arial, sans-serif;
+        }
+        
+        .tab:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            transform: scale(1.1);
+        }
+        
+        .content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .rule-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 3px solid #f5576c;
+        }
+        
+        .rule-title {
+            color: #2c3e50;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .rule-title::before {
+            content: "✨";
+            font-size: 1.2em;
+        }
+        
+        .rule-explanation {
+            color: #34495e;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.05em;
+        }
+        
+        .examples {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #f5576c;
+        }
+        
+        .example-item {
+            margin: 10px 0;
+            color: #2c3e50;
+            font-size: 1.05em;
+        }
+        
+        .apostrophe {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+        
+        .quiz-section {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .quiz-title {
+            color: #2c3e50;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .question {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .question-text {
+            color: #2c3e50;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .sentence-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: #2c3e50;
+            line-height: 1.8;
+        }
+        
+        .sentence-interactive {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            font-size: 1.1em;
+            color: #2c3e50;
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+        
+        .apostrophe-box {
+            display: inline-block;
+            width: 25px;
+            height: 30px;
+            border: 2px solid #999;
+            border-radius: 4px;
+            text-align: center;
+            line-height: 26px;
+            margin: 0 1px;
+            cursor: pointer;
+            background: white;
+            font-size: 1.3em;
+            font-weight: bold;
+            transition: all 0.3s;
+            vertical-align: middle;
+        }
+        
+        .apostrophe-box:hover {
+            background: #ffe8f0;
+            border-color: #f5576c;
+            transform: scale(1.1);
+        }
+        
+        .apostrophe-box.filled {
+            background: #ffecd2;
+            border-color: #f5576c;
+            color: #e74c3c;
+        }
+        
+        .apostrophe-box.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            animation: pulse 0.5s;
+        }
+        
+        .apostrophe-box.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            animation: shake 0.5s;
+        }
+        
+        .apostrophe-box.missed {
+            background: #fff3cd;
+            border-color: #ffc107;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .check-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin-top: 15px;
+            font-family: Arial, sans-serif;
+        }
+        
+        .check-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .check-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .try-again-button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin-left: 10px;
+            font-family: Arial, sans-serif;
+        }
+
+        .try-again-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .feedback.partial {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .score-display {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            color: white;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .welcome-section {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .welcome-title {
+            font-size: 2em;
+            color: #f5576c;
+            margin-bottom: 15px;
+        }
+        
+        .welcome-text {
+            color: #2c3e50;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        
+        .start-quiz-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.3s;
+            font-family: Arial, sans-serif;
+        }
+        
+        .start-quiz-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .instruction-box {
+            background: #e3f2fd;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2196f3;
+            color: #1565c0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .apostrophe-box {
+                width: 22px;
+                height: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ Apostrophe Adventure! ✨</h1>
+        <p class="intro">Master apostrophes by placing them in the right spots!</p>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('welcome')">Welcome</button>
+            <button class="tab" onclick="showTab('contractions')">Contractions</button>
+            <button class="tab" onclick="showTab('possession')">Possession</button>
+            <button class="tab" onclick="showTab('possessive-pronouns')">Possessive Pronouns</button>
+            <button class="tab" onclick="showTab('tricky')">⚠️ The Tricky Ones</button>
+            <button class="tab" onclick="showTab('megaquiz')">Mega Quiz!</button>
+        </div>
+        
+        <!-- Welcome Section -->
+        <div id="welcome" class="content active">
+            <div class="welcome-section">
+                <h2 class="welcome-title">Welcome to Apostrophe Adventure!</h2>
+                <p class="welcome-text">
+                    Hi there! 👋 Ready to master apostrophes? <br><br>
+                    In this interactive adventure, you'll learn the 3 main rules for apostrophes:<br><br>
+                    ✨ <strong>Contractions</strong> - Combining two words (don't, can't, it's)<br>
+                    ✨ <strong>Possession</strong> - Showing ownership (Sarah's book, the dog's toy)<br>
+                    ✨ <strong>Possessive Pronouns</strong> - Special words that DON'T need apostrophes (its, yours, theirs)<br><br>
+                    <strong>⚠️ IMPORTANT:</strong> Click on the small boxes to add apostrophes. <strong>Some words might NOT need apostrophes</strong> - that's okay! Just leave those boxes empty and click "Check Answer".<br><br>
+                    Ready? Let's get started!
+                </p>
+                <button class="start-quiz-btn" onclick="showTab('contractions')">Let's Learn Apostrophes!</button>
+            </div>
+        </div>
+        
+        <!-- Contractions Section -->
+        <div id="contractions" class="content">
+            <div class="rule-box">
+                <h2 class="rule-title">Contractions</h2>
+                <div class="rule-explanation">
+                    A contraction combines two words into one by removing some letters and replacing them with an apostrophe. The apostrophe shows where letters are missing!
+                </div>
+                <div class="examples">
+                    <div class="example-item">✓ do not → don<span class="apostrophe">'</span>t (the "o" is missing)</div>
+                    <div class="example-item">✓ I am → I<span class="apostrophe">'</span>m (the "a" is missing)</div>
+                    <div class="example-item">✓ she is → she<span class="apostrophe">'</span>s (the "i" is missing)</div>
+                    <div class="example-item">✓ they are → they<span class="apostrophe">'</span>re (the "a" is missing)</div>
+                    <div class="example-item">✓ can not → can<span class="apostrophe">'</span>t (the "no" is missing)</div>
+                    <div class="example-item">✓ will not → won<span class="apostrophe">'</span>t (special case!)</div>
+                </div>
+            </div>
+            
+            <div class="quiz-section">
+                <h3 class="quiz-title">Practice Time! 🎯</h3>
+                <div class="instruction-box">Click on the small boxes where apostrophes belong to make contractions!</div>
+                
+                <div class="question">
+                    <div class="question-text">1. Make the contraction from "do not":</div>
+                    <div class="sentence-display">I do not like broccoli.</div>
+                    <div class="sentence-interactive">
+                        I don<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>t like broccoli.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'cont1')">Check Answer</button>
+                    <div class="feedback" id="cont1-feedback"></div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">2. Make the contraction from "I am":</div>
+                    <div class="sentence-display">I am going to the park.</div>
+                    <div class="sentence-interactive">
+                        I<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>m going to the park.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'cont2')">Check Answer</button>
+                    <div class="feedback" id="cont2-feedback"></div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">3. Make the contraction from "we are":</div>
+                    <div class="sentence-display">We are having pizza for dinner!</div>
+                    <div class="sentence-interactive">
+                        We<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>re having pizza for dinner!
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'cont3')">Check Answer</button>
+                    <div class="feedback" id="cont3-feedback"></div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">4. Make the contraction from "it is":</div>
+                    <div class="sentence-display">It is raining outside.</div>
+                    <div class="sentence-interactive">
+                        It<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s raining outside.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'cont4')">Check Answer</button>
+                    <div class="feedback" id="cont4-feedback"></div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">5. Make the contraction from "can not":</div>
+                    <div class="sentence-display">I can not believe we won!</div>
+                    <div class="sentence-interactive">
+                        I can<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>t believe we won!
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'cont5')">Check Answer</button>
+                    <div class="feedback" id="cont5-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">6. Make the contractions from "they are" and "will not":</div>
+                    <div class="sentence-display">They are sure he will not come late.</div>
+                    <div class="sentence-interactive">
+                        They<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>re sure he won<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>t come late.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'cont6')">Check Answer</button>
+                    <div class="feedback" id="cont6-feedback"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Possession Section -->
+        <div id="possession" class="content">
+            <div class="rule-box">
+                <h2 class="rule-title">Possession (Showing Ownership)</h2>
+                <div class="rule-explanation">
+                    Use an apostrophe + s ('s) to show that something belongs to someone or something.<br><br>
+                    <strong>Singular nouns:</strong> Add 's (even if the word ends in s!)<br>
+                    <strong>Plural nouns ending in s:</strong> Just add ' after the s<br>
+                    <strong>Plural nouns NOT ending in s:</strong> Add 's
+                </div>
+                <div class="examples">
+                    <div class="example-item">✓ the girl<span class="apostrophe">'</span>s backpack (one girl owns it)</div>
+                    <div class="example-item">✓ James<span class="apostrophe">'</span>s bike (James owns it)</div>
+                    <div class="example-item">✓ the dogs<span class="apostrophe">'</span> toys (multiple dogs own them)</div>
+                    <div class="example-item">✓ the children<span class="apostrophe">'</span>s playground (children is already plural)</div>
+                    <div class="example-item">✓ my mom<span class="apostrophe">'</span>s car (mom owns it)</div>
+                </div>
+            </div>
+            
+            <div class="quiz-section">
+                <h3 class="quiz-title">Practice Time! 🎯</h3>
+                <div class="instruction-box">Click on the boxes where apostrophes belong to show ownership!</div>
+                
+                <div class="question">
+                    <div class="question-text">1. Show that the book belongs to Sarah:</div>
+                    <div class="sentence-display">This is Sarahs book.</div>
+                    <div class="sentence-interactive">
+                        This is Sarah<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s book.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'poss1')">Check Answer</button>
+                    <div class="feedback" id="poss1-feedback"></div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">2. Show that the toy belongs to the dog:</div>
+                    <div class="sentence-display">The dogs toy is under the couch.</div>
+                    <div class="sentence-interactive">
+                        The dog<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s toy is under the couch.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'poss2')">Check Answer</button>
+                    <div class="feedback" id="poss2-feedback"></div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">3. Show that the room belongs to my brother:</div>
+                    <div class="sentence-display">My brothers room is always messy.</div>
+                    <div class="sentence-interactive">
+                        My brother<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s room is always messy.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'poss3')">Check Answer</button>
+                    <div class="feedback" id="poss3-feedback"></div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">4. Show that the house belongs to the teachers (multiple teachers):</div>
+                    <div class="sentence-display">The teachers lounge is down the hall.</div>
+                    <div class="sentence-interactive">
+                        The teachers<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span> lounge is down the hall.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'poss4')">Check Answer</button>
+                    <div class="feedback" id="poss4-feedback"></div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">5. Show that the bikes belong to the kids (multiple kids):</div>
+                    <div class="sentence-display">The kids bikes are parked outside.</div>
+                    <div class="sentence-interactive">
+                        The kids<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span> bikes are parked outside.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'poss5')">Check Answer</button>
+                    <div class="feedback" id="poss5-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">6. Show that the shoes belong to James:</div>
+                    <div class="sentence-display">James shoes are really cool!</div>
+                    <div class="sentence-interactive">
+                        James<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s shoes are really cool!
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'poss6')">Check Answer</button>
+                    <div class="feedback" id="poss6-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">7. Show that the car belongs to my dad:</div>
+                    <div class="sentence-display">My dads car is in the garage.</div>
+                    <div class="sentence-interactive">
+                        My dad<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s car is in the garage.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'poss7')">Check Answer</button>
+                    <div class="feedback" id="poss7-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">8. TRICKY! Does "books" need an apostrophe here? (Think: does someone own the books, or is it just plural?)</div>
+                    <div class="sentence-display">The books are on the shelf.</div>
+                    <div class="sentence-interactive">
+                        The book<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are on the shelf.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'poss8')">Check Answer</button>
+                    <div class="feedback" id="poss8-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">9. TRICKY! Does "girls" need an apostrophe? (Are we talking about multiple girls, or something belonging to girls?)</div>
+                    <div class="sentence-display">Three girls played soccer at recess.</div>
+                    <div class="sentence-interactive">
+                        Three girl<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s played soccer at recess.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'poss9')">Check Answer</button>
+                    <div class="feedback" id="poss9-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">10. TRICKY! Does "cats" need an apostrophe here?</div>
+                    <div class="sentence-display">I love cats and dogs.</div>
+                    <div class="sentence-interactive">
+                        I love cat<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s and dogs.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'poss10')">Check Answer</button>
+                    <div class="feedback" id="poss10-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">11. Does "students" need an apostrophe? (Does something belong to the students?)</div>
+                    <div class="sentence-display">The students are studying for the test.</div>
+                    <div class="sentence-interactive">
+                        The student<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are studying for the test.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'poss11')">Check Answer</button>
+                    <div class="feedback" id="poss11-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">12. NOW compare this one! Does "students" need an apostrophe here?</div>
+                    <div class="sentence-display">The students desks are organized.</div>
+                    <div class="sentence-interactive">
+                        The student<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s desks are organized.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'poss12')">Check Answer</button>
+                    <div class="feedback" id="poss12-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">13. SUPER TRICKY! Look carefully - which word needs an apostrophe?</div>
+                    <div class="sentence-display">The teachers are eating lunch in the teachers lounge.</div>
+                    <div class="sentence-interactive">
+                        The teacher<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are eating lunch in the teacher<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s lounge.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'poss13')">Check Answer</button>
+                    <div class="feedback" id="poss13-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">14. Does "friends" need an apostrophe here?</div>
+                    <div class="sentence-display">My friends are coming over to play.</div>
+                    <div class="sentence-interactive">
+                        My friend<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are coming over to play.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'poss14')">Check Answer</button>
+                    <div class="feedback" id="poss14-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">15. TRICKY COMPARISON! Which "dogs" needs an apostrophe?</div>
+                    <div class="sentence-display">Five dogs were barking at the dogs owner.</div>
+                    <div class="sentence-interactive">
+                        Five dog<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s were barking at the dog<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s owner.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'poss15')">Check Answer</button>
+                    <div class="feedback" id="poss15-feedback"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Possessive Pronouns Section -->
+        <div id="possessive-pronouns" class="content">
+            <div class="rule-box">
+                <h2 class="rule-title">Possessive Pronouns (NO Apostrophes!)</h2>
+                <div class="rule-explanation">
+                    <strong>Important:</strong> Possessive pronouns already show ownership, so they NEVER need apostrophes!<br><br>
+                    Common possessive pronouns: <strong>its, yours, hers, his, ours, theirs, whose</strong><br><br>
+                    <strong>Be careful with:</strong><br>
+                    • <strong>its</strong> (belonging to it) vs. <strong>it's</strong> (it is)<br>
+                    • <strong>your</strong> (belonging to you) vs. <strong>you're</strong> (you are)<br>
+                    • <strong>their</strong> (belonging to them) vs. <strong>they're</strong> (they are)<br>
+                    • <strong>whose</strong> (belonging to whom) vs. <strong>who's</strong> (who is)
+                </div>
+                <div class="examples">
+                    <div class="example-item">✓ The dog wagged <strong>its</strong> tail. (NO apostrophe - belonging to the dog)</div>
+                    <div class="example-item">✗ The dog wagged it's tail. (WRONG - this means "it is")</div>
+                    <div class="example-item">✓ Is this <strong>yours</strong>? (NO apostrophe)</div>
+                    <div class="example-item">✓ The book is <strong>theirs</strong>. (NO apostrophe)</div>
+                    <div class="example-item">✓ <strong>Whose</strong> backpack is this? (NO apostrophe)</div>
+                </div>
+            </div>
+            
+            <div class="quiz-section">
+                <h3 class="quiz-title">Practice Time! 🎯</h3>
+                <div class="instruction-box">Click ONLY if an apostrophe is needed. <strong>Remember: Possessive pronouns DON'T need apostrophes!</strong></div>
+                
+                <div class="question">
+                    <div class="question-text">1. Does "its" need an apostrophe here? (Careful - this means "belonging to it")</div>
+                    <div class="sentence-display">The cat licked its paws.</div>
+                    <div class="sentence-interactive">
+                        The cat licked it<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s paws.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'pron1')">Check Answer</button>
+                    <div class="feedback" id="pron1-feedback"></div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">2. Does "its" need an apostrophe here? (This means "it is")</div>
+                    <div class="sentence-display">Its raining outside!</div>
+                    <div class="sentence-interactive">
+                        It<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s raining outside!
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'pron2')">Check Answer</button>
+                    <div class="feedback" id="pron2-feedback"></div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">3. Does "yours" need an apostrophe?</div>
+                    <div class="sentence-display">Is this pencil yours?</div>
+                    <div class="sentence-interactive">
+                        Is this pencil your<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s?
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'pron3')">Check Answer</button>
+                    <div class="feedback" id="pron3-feedback"></div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">4. Does "theyre" need an apostrophe? (This means "they are")</div>
+                    <div class="sentence-display">Theyre going to the movies tonight.</div>
+                    <div class="sentence-interactive">
+                        They<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>re going to the movies tonight.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'pron4')">Check Answer</button>
+                    <div class="feedback" id="pron4-feedback"></div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">5. Does "their" need an apostrophe? (This means "belonging to them")</div>
+                    <div class="sentence-display">Their house is on the corner.</div>
+                    <div class="sentence-interactive">
+                        Their<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span> house is on the corner.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'pron5')">Check Answer</button>
+                    <div class="feedback" id="pron5-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">6. Does "youre" need an apostrophe? (This means "you are")</div>
+                    <div class="sentence-display">Youre my best friend!</div>
+                    <div class="sentence-interactive">
+                        You<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>re my best friend!
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'pron6')">Check Answer</button>
+                    <div class="feedback" id="pron6-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">7. Does "your" need an apostrophe? (This means "belonging to you")</div>
+                    <div class="sentence-display">Your backpack is so cool!</div>
+                    <div class="sentence-interactive">
+                        Your<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span> backpack is so cool!
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'pron7')">Check Answer</button>
+                    <div class="feedback" id="pron7-feedback"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- The Tricky Ones Section -->
+        <div id="tricky" class="content">
+            <div class="rule-box">
+                <div class="rule-title">⚠️ The Tricky Ones - Extra Challenging!</div>
+                <div class="rule-explanation">
+                    Ready for a real challenge? These are the situations where students get MOST confused! 
+                    The key trick is knowing when words DON'T need apostrophes even though they might look like they do.
+                </div>
+                <div class="examples">
+                    <div class="example-item"><strong>The Big Trap:</strong> Plural nouns (more than one) vs. Possessive nouns (belonging to someone)</div>
+                    <div class="example-item">✗ The dog<span class="apostrophe">'</span>s are barking (WRONG - just plural!)</div>
+                    <div class="example-item">✓ The dogs are barking (CORRECT - just talking about multiple dogs)</div>
+                    <div class="example-item">✓ The dog<span class="apostrophe">'</span>s bone (CORRECT - the bone belongs to the dog)</div>
+                </div>
+            </div>
+
+            <div class="quiz-section">
+                <div class="quiz-title">🎯 Practice: The Most Confusing Cases!</div>
+                
+                <div class="question">
+                    <div class="question-text">1. TRICKY! Just talking about multiple cats - no ownership!</div>
+                    <div class="sentence-display">Three cats are playing in the yard.</div>
+                    <div class="sentence-interactive">
+                        Three cat<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are playing in the yard.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'tricky1')">Check Answer</button>
+                    <div class="feedback" id="tricky1-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">2. Now the toy BELONGS to the cat!</div>
+                    <div class="sentence-display">The cats toy is under the couch.</div>
+                    <div class="sentence-interactive">
+                        The cat<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s toy is under the couch.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'tricky2')">Check Answer</button>
+                    <div class="feedback" id="tricky2-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">3. SUPER TRICKY! Multiple teachers, but NO possession here!</div>
+                    <div class="sentence-display">The teachers are having a meeting.</div>
+                    <div class="sentence-interactive">
+                        The teacher<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are having a meeting.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'tricky3')">Check Answer</button>
+                    <div class="feedback" id="tricky3-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">4. The books BELONG to the teacher!</div>
+                    <div class="sentence-display">The teachers books are on the desk.</div>
+                    <div class="sentence-interactive">
+                        The teacher<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s book<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are on the desk.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'tricky4')">Check Answer</button>
+                    <div class="feedback" id="tricky4-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">5. Multiple students, no possession!</div>
+                    <div class="sentence-display">The students are taking their tests.</div>
+                    <div class="sentence-interactive">
+                        The student<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are taking their test<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'tricky5')">Check Answer</button>
+                    <div class="feedback" id="tricky5-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">6. The answer BELONGS to the student!</div>
+                    <div class="sentence-display">The students answer was correct.</div>
+                    <div class="sentence-interactive">
+                        The student<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s answer was correct.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'tricky6')">Check Answer</button>
+                    <div class="feedback" id="tricky6-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">7. Just some dogs barking - no ownership!</div>
+                    <div class="sentence-display">The dogs are barking loudly.</div>
+                    <div class="sentence-interactive">
+                        The dog<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are barking loudly.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'tricky7')">Check Answer</button>
+                    <div class="feedback" id="tricky7-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">8. The leash BELONGS to the dog!</div>
+                    <div class="sentence-display">The dogs leash is red.</div>
+                    <div class="sentence-interactive">
+                        The dog<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s leash is red.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'tricky8')">Check Answer</button>
+                    <div class="feedback" id="tricky8-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">9. DOUBLE TROUBLE! One "its" is a contraction, one is possessive!</div>
+                    <div class="sentence-display">Its clear that the bird lost its feather.</div>
+                    <div class="sentence-interactive">
+                        It<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s clear that the bird lost it<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s feather.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'tricky9')">Check Answer</button>
+                    <div class="feedback" id="tricky9-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">10. Multiple kids playing - no possession!</div>
+                    <div class="sentence-display">The kids are playing with their friends.</div>
+                    <div class="sentence-interactive">
+                        The kid<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are playing with their friend<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'tricky10')">Check Answer</button>
+                    <div class="feedback" id="tricky10-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">11. The backpack BELONGS to the kid!</div>
+                    <div class="sentence-display">The kids backpack is heavy.</div>
+                    <div class="sentence-interactive">
+                        The kid<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s backpack is heavy.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'tricky11')">Check Answer</button>
+                    <div class="feedback" id="tricky11-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">12. "Theirs" is ALREADY possessive - never gets an apostrophe!</div>
+                    <div class="sentence-display">The red car is theirs, not ours.</div>
+                    <div class="sentence-interactive">
+                        The red car is their<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s, not our<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'tricky12')">Check Answer</button>
+                    <div class="feedback" id="tricky12-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">13. ULTIMATE CHALLENGE! Multiple girls, multiple toys - where's the possession?</div>
+                    <div class="sentence-display">The girls toys need to be put away.</div>
+                    <div class="sentence-interactive">
+                        The girl<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s toy<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s need to be put away.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'tricky13')">Check Answer</button>
+                    <div class="feedback" id="tricky13-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">14. Multiple boys with multiple bikes - where's the possession?</div>
+                    <div class="sentence-display">The boys bikes are in the garage.</div>
+                    <div class="sentence-interactive">
+                        The boy<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s bike<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are in the garage.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'tricky14')">Check Answer</button>
+                    <div class="feedback" id="tricky14-feedback"></div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">15. MEGA TRICKY! Contraction + possessive + plurals with NO apostrophes!</div>
+                    <div class="sentence-display">The teachers dont know if the students books are in their lockers.</div>
+                    <div class="sentence-interactive">
+                        The teacher<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s don<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>t know if the student<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s book<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are in their locker<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s.
+                    </div>
+                    <button class="check-button" onclick="checkApostrophePlacement(this, 'tricky15')">Check Answer</button>
+                    <div class="feedback" id="tricky15-feedback"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mega Quiz Section -->
+        <div id="megaquiz" class="content">
+            <div class="quiz-section">
+                <h3 class="quiz-title">🎉 MEGA QUIZ - 44 Questions! 🎉</h3>
+                <p style="text-align: center; margin-bottom: 20px; color: #2c3e50; font-weight: bold;">
+                    This challenging quiz covers ALL the apostrophe rules! Be careful - some words might NOT need apostrophes!<br>
+                    Complete all questions, then click "Calculate My Total Score" at the bottom to see how you did!
+                </p>
+                <div class="instruction-box">Click on the boxes where apostrophes belong (if needed)</div>
+                
+                <div class="question">
+                    <div class="question-text">1. Contraction: "do not"</div>
+                    <div class="sentence-display">I dont want to go to bed yet.</div>
+                    <div class="sentence-interactive">
+                        I don<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>t want to go to bed yet.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">2. Possession: Show the bike belongs to Mike</div>
+                    <div class="sentence-display">Mikes bike is red and blue.</div>
+                    <div class="sentence-interactive">
+                        Mike<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s bike is red and blue.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">3. Possessive Pronoun: "its" (belonging to it)</div>
+                    <div class="sentence-display">The bird built its nest in the tree.</div>
+                    <div class="sentence-interactive">
+                        The bird built it<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s nest in the tree.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">4. Contraction: "it is"</div>
+                    <div class="sentence-display">Its time for lunch!</div>
+                    <div class="sentence-interactive">
+                        It<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s time for lunch!
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">5. Possession: Show the toys belong to multiple dogs</div>
+                    <div class="sentence-display">The dogs toys are all over the yard.</div>
+                    <div class="sentence-interactive">
+                        The dogs<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span> toys are all over the yard.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">6. Contraction: "they are"</div>
+                    <div class="sentence-display">Theyre coming to my birthday party.</div>
+                    <div class="sentence-interactive">
+                        They<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>re coming to my birthday party.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">7. Possessive Pronoun: "their" (belonging to them)</div>
+                    <div class="sentence-display">Their car is in the driveway.</div>
+                    <div class="sentence-interactive">
+                        Their<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span> car is in the driveway.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">8. Possession: Show the book belongs to Emma</div>
+                    <div class="sentence-display">Emmas book is on the table.</div>
+                    <div class="sentence-interactive">
+                        Emma<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s book is on the table.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">9. Contraction: "can not"</div>
+                    <div class="sentence-display">I cant wait for summer vacation!</div>
+                    <div class="sentence-interactive">
+                        I can<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>t wait for summer vacation!
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">10. Contraction: "you are"</div>
+                    <div class="sentence-display">Youre the best player on the team!</div>
+                    <div class="sentence-interactive">
+                        You<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>re the best player on the team!
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">11. Possessive Pronoun: "your" (belonging to you)</div>
+                    <div class="sentence-display">Your homework looks great!</div>
+                    <div class="sentence-interactive">
+                        Your<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span> homework looks great!
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">12. Possession: Show the shoes belong to the girl</div>
+                    <div class="sentence-display">The girls shoes are sparkly.</div>
+                    <div class="sentence-interactive">
+                        The girl<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s shoes are sparkly.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">13. Contraction: "we are"</div>
+                    <div class="sentence-display">Were going to win this game!</div>
+                    <div class="sentence-interactive">
+                        We<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>re going to win this game!
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">14. Possession: Show the tail belongs to the cat</div>
+                    <div class="sentence-display">The cats tail is fluffy.</div>
+                    <div class="sentence-interactive">
+                        The cat<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s tail is fluffy.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">15. Contraction: "will not"</div>
+                    <div class="sentence-display">She wont be late to class.</div>
+                    <div class="sentence-interactive">
+                        She won<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>t be late to class.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">16. Possession: Show the house belongs to James</div>
+                    <div class="sentence-display">James house is huge!</div>
+                    <div class="sentence-interactive">
+                        James<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s house is huge!
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">17. Possessive Pronoun: "theirs" (belonging to them)</div>
+                    <div class="sentence-display">That backpack is theirs.</div>
+                    <div class="sentence-interactive">
+                        That backpack is their<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">18. Multiple: Contraction "we are" + Possession "my sisters"</div>
+                    <div class="sentence-display">Were eating at my sisters house tonight.</div>
+                    <div class="sentence-interactive">
+                        We<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>re eating at my sister<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s house tonight.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">19. Tricky: "its" contraction (it is) + possessive pronoun "your"</div>
+                    <div class="sentence-display">Its your turn to play!</div>
+                    <div class="sentence-interactive">
+                        It<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s your<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span> turn to play!
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">20. Possession: Show the playground belongs to the children</div>
+                    <div class="sentence-display">The childrens playground is full of swings.</div>
+                    <div class="sentence-interactive">
+                        The children<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s playground is full of swings.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">21. Contraction: "I am"</div>
+                    <div class="sentence-display">Im so excited for the field trip!</div>
+                    <div class="sentence-interactive">
+                        I<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>m so excited for the field trip!
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">22. Possession: Show the offices belong to the teachers (multiple)</div>
+                    <div class="sentence-display">The teachers offices are on the second floor.</div>
+                    <div class="sentence-interactive">
+                        The teachers<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span> offices are on the second floor.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">23. Tricky: "its" possessive (belonging to it) + contraction "theyre" (they are)</div>
+                    <div class="sentence-display">The dog wagged its tail because theyre home!</div>
+                    <div class="sentence-interactive">
+                        The dog wagged it<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s tail because they<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>re home!
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">24. Multiple: Contractions "dont" + "its" (it is) + Possession "moms"</div>
+                    <div class="sentence-display">I dont think its my moms car.</div>
+                    <div class="sentence-interactive">
+                        I don<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>t think it<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s my mom<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s car.
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">25. Super Tricky: Multiple rules combined!</div>
+                    <div class="sentence-display">Youre going to love your brothers new puppy because its so cute and theyre bringing it to Sarahs party!</div>
+                    <div class="sentence-interactive">
+                        You<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>re going to love your<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span> brother<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s new puppy because it<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s so cute and they<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>re bringing it to Sarah<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s party!
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">26. TRICKY! Is "apples" just plural or possessive?</div>
+                    <div class="sentence-display">The apples are in the bowl.</div>
+                    <div class="sentence-interactive">
+                        The apple<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are in the bowl.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">27. TRICKY! Which word(s) need apostrophes?</div>
+                    <div class="sentence-display">The players uniforms are dirty after the game.</div>
+                    <div class="sentence-interactive">
+                        The player<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s uniform<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are dirty after the game.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">28. SUPER TRICKY! Look at both "babies" carefully!</div>
+                    <div class="sentence-display">The babies were crying because the babies bottles were empty.</div>
+                    <div class="sentence-interactive">
+                        The babie<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s were crying because the babie<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s bottle<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s were empty.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">29. TRICKY! Is this showing ownership or just plural?</div>
+                    <div class="sentence-display">My parents are going to a movie.</div>
+                    <div class="sentence-interactive">
+                        My parent<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are going to a movie.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">30. NOW COMPARE! Does "parents" need an apostrophe here?</div>
+                    <div class="sentence-display">My parents car is parked outside.</div>
+                    <div class="sentence-interactive">
+                        My parent<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s car is parked outside.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">31. CHALLENGE! Look at BOTH "boys" - which needs an apostrophe?</div>
+                    <div class="sentence-display">The boys are playing with the boys toys.</div>
+                    <div class="sentence-interactive">
+                        The boy<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are playing with the boy<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s toy<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">32. TRICKY! Does "kids" need an apostrophe?</div>
+                    <div class="sentence-display">The kids ran to the playground.</div>
+                    <div class="sentence-interactive">
+                        The kid<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s ran to the playground.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">33. ULTIMATE CHALLENGE! Which words need apostrophes?</div>
+                    <div class="sentence-display">The teachers gave the students homework, but the students books were in their lockers.</div>
+                    <div class="sentence-interactive">
+                        The teacher<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s gave the student<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s homework, but the student<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s book<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s were in their locker<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">34. FINAL BOSS! All the tricky rules in ONE sentence!</div>
+                    <div class="sentence-display">The girls dont think its fair that their brothers toys are nicer than the girls toys.</div>
+                    <div class="sentence-interactive">
+                        The girl<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s don<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>t think it<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s fair that their<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span> brother<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s toy<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are nicer than the girl<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s toy<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">35. TRICKY! Multiple families - no possession here!</div>
+                    <div class="sentence-display">The families are going on vacation together.</div>
+                    <div class="sentence-interactive">
+                        The familie<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are going on vacation together.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">36. Now the houses BELONG to the families!</div>
+                    <div class="sentence-display">The families houses are all on the same street.</div>
+                    <div class="sentence-interactive">
+                        The familie<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s house<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are all on the same street.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">37. SNEAKY! Just multiple players - no ownership!</div>
+                    <div class="sentence-display">The players are warming up before the game.</div>
+                    <div class="sentence-interactive">
+                        The player<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are warming up before the game.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">38. The uniforms BELONG to the players!</div>
+                    <div class="sentence-display">The players uniforms are blue and gold.</div>
+                    <div class="sentence-interactive">
+                        The player<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s uniform<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are blue and gold.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">39. CHALLENGE! Multiple doctors examining multiple patients - any possession?</div>
+                    <div class="sentence-display">The doctors are examining their patients carefully.</div>
+                    <div class="sentence-interactive">
+                        The doctor<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are examining their patient<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s carefully.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">40. The office BELONGS to the doctor!</div>
+                    <div class="sentence-display">The doctors office closes at 5 PM.</div>
+                    <div class="sentence-interactive">
+                        The doctor<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s office closes at 5 PM.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">41. DOUBLE TRAP! "Yours" and "hers" never get apostrophes!</div>
+                    <div class="sentence-display">Is this pencil yours or hers?</div>
+                    <div class="sentence-interactive">
+                        Is this pencil your<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s or her<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s?
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">42. MEGA TRICKY! Contraction + possessive + two plurals (no apostrophes)!</div>
+                    <div class="sentence-display">They dont know where the scientists experiments are stored.</div>
+                    <div class="sentence-interactive">
+                        They don<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>t know where the scientist<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s experiment<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are stored.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">43. Super confusing! Multiple babies with multiple toys - where's the possession?</div>
+                    <div class="sentence-display">The babies toys are scattered all over the floor.</div>
+                    <div class="sentence-interactive">
+                        The babie<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s toy<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are scattered all over the floor.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text">44. ULTIMATE! Everything in one: contraction, its/it's, possessive, and plurals!</div>
+                    <div class="sentence-display">Its obvious the kids dont understand that the teachers instructions are in their folders.</div>
+                    <div class="sentence-interactive">
+                        It<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s obvious the kid<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s don<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>t understand that the teacher<span class="apostrophe-box" data-correct="true" onclick="toggleApostrophe(this)"></span>s instruction<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s are in their folder<span class="apostrophe-box" data-correct="false" onclick="toggleApostrophe(this)"></span>s.
+                    </div>
+                </div>
+                
+                <button class="check-button" onclick="calculateMegaScore()" style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); font-size: 1.3em; padding: 15px 40px; margin-top: 30px;">Calculate My Total Score!</button>
+                <div class="score-display" id="mega-score" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        var scores = {};
+        var megaAnswers = {};
+        
+        function showTab(tabName) {
+            var contents = document.querySelectorAll('.content');
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].classList.remove('active');
+            }
+            
+            var tabs = document.querySelectorAll('.tab');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            document.getElementById(tabName).classList.add('active');
+            
+            var allTabs = document.querySelectorAll('.tab');
+            for (var i = 0; i < allTabs.length; i++) {
+                var tabText = allTabs[i].textContent.toLowerCase();
+                if ((tabName === 'welcome' && tabText.indexOf('welcome') !== -1) ||
+                    (tabName === 'contractions' && tabText.indexOf('contractions') !== -1) ||
+                    (tabName === 'possession' && tabText.indexOf('possession') !== -1 && tabText.indexOf('pronouns') === -1) ||
+                    (tabName === 'possessive-pronouns' && tabText.indexOf('pronouns') !== -1) ||
+                    (tabName === 'tricky' && tabText.indexOf('tricky') !== -1) ||
+                    (tabName === 'megaquiz' && tabText.indexOf('mega') !== -1)) {
+                    allTabs[i].classList.add('active');
+                }
+            }
+        }
+        
+        function toggleApostrophe(element) {
+            if (element.classList.contains('filled')) {
+                element.classList.remove('filled');
+                element.textContent = '';
+            } else {
+                element.classList.add('filled');
+                element.textContent = "'";
+            }
+        }
+        
+        function checkApostrophePlacement(button, questionId) {
+            var question = button.parentElement;
+            var boxes = question.querySelectorAll('.apostrophe-box');
+            var allCorrect = true;
+            var someCorrect = false;
+            
+            for (var i = 0; i < boxes.length; i++) {
+                var box = boxes[i];
+                var shouldHaveApostrophe = box.getAttribute('data-correct') === 'true';
+                var hasApostrophe = box.classList.contains('filled');
+                
+                box.classList.remove('correct', 'incorrect', 'missed');
+                
+                if (shouldHaveApostrophe && hasApostrophe) {
+                    box.classList.add('correct');
+                    someCorrect = true;
+                } else if (!shouldHaveApostrophe && !hasApostrophe) {
+                    someCorrect = true;
+                } else if (shouldHaveApostrophe && !hasApostrophe) {
+                    box.classList.add('missed');
+                    allCorrect = false;
+                } else {
+                    box.classList.add('incorrect');
+                    allCorrect = false;
+                }
+            }
+            
+            var feedbackElement = document.getElementById(questionId + '-feedback');
+            feedbackElement.style.display = 'block';
+            
+            if (allCorrect) {
+                feedbackElement.className = 'feedback correct';
+                feedbackElement.textContent = '✨ Perfect! You got all the apostrophes right!';
+                scores[questionId] = true;
+                if (questionId.indexOf('mega') === 0) {
+                    megaAnswers[questionId] = true;
+                }
+            } else if (someCorrect) {
+                feedbackElement.className = 'feedback partial';
+                feedbackElement.textContent = '💡 Almost there! Check the highlighted boxes.';
+                scores[questionId] = false;
+                if (questionId.indexOf('mega') === 0) {
+                    megaAnswers[questionId] = false;
+                }
+            } else {
+                feedbackElement.className = 'feedback incorrect';
+                feedbackElement.textContent = '❌ Not quite. Try again!';
+                scores[questionId] = false;
+                if (questionId.indexOf('mega') === 0) {
+                    megaAnswers[questionId] = false;
+                }
+            }
+            
+            button.disabled = true;
+            
+            // Add Try Again button if not already present
+            var tryAgainBtn = button.parentElement.querySelector('.try-again-button');
+            if (!tryAgainBtn) {
+                tryAgainBtn = document.createElement('button');
+                tryAgainBtn.className = 'try-again-button';
+                tryAgainBtn.textContent = 'Try Again';
+                tryAgainBtn.onclick = function() {
+                    resetQuestion(button, questionId, feedbackElement);
+                };
+                button.parentElement.insertBefore(tryAgainBtn, button.nextSibling);
+            }
+        }
+        
+        function resetQuestion(checkButton, questionId, feedbackElement) {
+            // Clear all apostrophe boxes
+            var question = checkButton.closest('.question');
+            var boxes = question.querySelectorAll('.apostrophe-box');
+            for (var i = 0; i < boxes.length; i++) {
+                boxes[i].textContent = '';
+                boxes[i].classList.remove('filled', 'correct', 'incorrect', 'missed');
+            }
+            
+            // Hide feedback
+            feedbackElement.style.display = 'none';
+            
+            // Re-enable check button
+            checkButton.disabled = false;
+            
+            // Remove Try Again button
+            var tryAgainBtn = checkButton.parentElement.querySelector('.try-again-button');
+            if (tryAgainBtn) {
+                tryAgainBtn.remove();
+            }
+        }
+        
+        function calculateMegaScore() {
+            var totalQuestions = 44;
+            var correctAnswers = 0;
+            
+            // Check all mega quiz questions
+            for (var i = 1; i <= totalQuestions; i++) {
+                var questionId = 'mega' + i;
+                var allBoxes = document.querySelectorAll('[onclick*="' + questionId + '"]');
+                
+                // Find the question div by looking for elements near boxes with this ID pattern
+                var questionDiv = null;
+                var boxes = document.querySelectorAll('.apostrophe-box[data-correct]');
+                
+                for (var j = 0; j < boxes.length; j++) {
+                    var box = boxes[j];
+                    var questionParent = box.closest('.question');
+                    
+                    if (questionParent) {
+                        var questionText = questionParent.querySelector('.question-text');
+                        if (questionText && questionText.textContent.indexOf(i + '.') === 0) {
+                            questionDiv = questionParent;
+                            break;
+                        }
+                    }
+                }
+                
+                if (questionDiv) {
+                    var questionBoxes = questionDiv.querySelectorAll('.apostrophe-box');
+                    var allCorrect = true;
+                    
+                    for (var k = 0; k < questionBoxes.length; k++) {
+                        var box = questionBoxes[k];
+                        var shouldHaveApostrophe = box.getAttribute('data-correct') === 'true';
+                        var hasApostrophe = box.classList.contains('filled');
+                        
+                        box.classList.remove('correct', 'incorrect', 'missed');
+                        
+                        if (shouldHaveApostrophe && hasApostrophe) {
+                            box.classList.add('correct');
+                        } else if (!shouldHaveApostrophe && !hasApostrophe) {
+                            // Correct - no apostrophe needed and none placed
+                        } else if (shouldHaveApostrophe && !hasApostrophe) {
+                            box.classList.add('missed');
+                            allCorrect = false;
+                        } else {
+                            box.classList.add('incorrect');
+                            allCorrect = false;
+                        }
+                    }
+                    
+                    if (allCorrect) {
+                        correctAnswers++;
+                    }
+                }
+            }
+            
+            var percentage = Math.round((correctAnswers / totalQuestions) * 100);
+            var scoreDisplay = document.getElementById('mega-score');
+            
+            var message = '';
+            if (percentage === 100) {
+                message = '🎉 PERFECT SCORE! You are an Apostrophe MASTER! 🎉';
+            } else if (percentage >= 90) {
+                message = '🌟 Outstanding! You really know your apostrophes! 🌟';
+            } else if (percentage >= 80) {
+                message = '👏 Great job! You are doing excellent! 👏';
+            } else if (percentage >= 70) {
+                message = '👍 Good work! Keep practicing! 👍';
+            } else if (percentage >= 60) {
+                message = '📚 Nice effort! Review the rules and try again! 📚';
+            } else {
+                message = '💪 Keep studying! You will get there! 💪';
+            }
+            
+            scoreDisplay.innerHTML = 
+                '<strong>Your Mega Quiz Score: ' + correctAnswers + ' out of ' + totalQuestions + ' (' + percentage + '%)</strong><br><br>' +
+                message + '<br><br>' +
+                '✅ = Correct placement<br>' +
+                '❌ = Wrong placement (shouldn\'t have apostrophe)<br>' +
+                '🟧 = Missed (should have apostrophe)';
+            scoreDisplay.style.display = 'block';
+            
+            scoreDisplay.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+</body>
+</html>
